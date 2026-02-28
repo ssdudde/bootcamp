@@ -1,0 +1,9 @@
+streamlit
+yfinance
+qiskit
+qiskit-aer
+matplotlib
+numpy
+scipy
+pandas
+pylatexenc
