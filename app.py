@@ -13,9 +13,11 @@ st.write("Enter a stock ticker to perform risk analysis based on historical data
 # Sidebar for user inputs
 st.sidebar.header("Settings")
 ticker = st.sidebar.text_input("Stock Ticker", value="AAPL")
-start_date = st.sidebar.date_input("Start Date", value=pd.to_datetime("2020-01-01"))
-end_date = st.sidebar.date_input("End Date", value=pd.to_datetime("today"))
-confidence_level = st.sidebar.slider("VaR Confidence Level (%)", min_value=90.0, max_value=99.9, value=95.0, step=0.1)
+
+# Hardcoded parameters
+end_date = pd.to_datetime("today")
+start_date = end_date - pd.DateOffset(years=5)
+confidence_level = 95.0
 
 if st.sidebar.button("Analyze"):
     with st.spinner("Fetching data..."):
